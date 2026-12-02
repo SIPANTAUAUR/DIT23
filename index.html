@@ -1112,6 +1112,12 @@ tbody tr:hover { background: #f8fafc; }
 .report-edit-head{position:sticky;top:0;background:#10243a;color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;z-index:2}
 .report-edit-head h3{margin:0;font-size:16px}.report-edit-body{padding:16px}.report-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-edit-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#18324d}.report-edit-grid input,.report-edit-grid select,.report-edit-grid textarea{width:100%;box-sizing:border-box;border:1px solid #bdcad8;border-radius:8px;padding:9px;background:#fff;color:#142b43;font:inherit;font-weight:500}.report-edit-grid .wide{grid-column:1/-1}.report-edit-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid #dbe3ec;position:sticky;bottom:0;background:#f8fbff}.report-row-actions{display:flex;flex-direction:column;gap:6px;min-width:116px}.report-row-actions .btn{padding:6px 8px;font-size:10px;white-space:nowrap}
 @media(max-width:640px){.report-edit-grid{grid-template-columns:1fr}.report-edit-grid .wide{grid-column:auto}.report-edit-card{max-height:94vh}.report-row-actions{min-width:100px}}
+
+/* ===== MANAJEMEN AKUN PETUGAS OLEH TIM ANEV ===== */
+.account-admin-note{display:flex;flex-direction:column;gap:5px;padding:13px 15px;margin:0 0 14px;background:#fff8e7;border:1px solid #e8cf83;border-left:4px solid #c59b27;border-radius:9px;color:#594719;font-size:12px;line-height:1.5}
+.account-admin-note b{font-size:13px;color:#4c3b0d}.account-admin-grid{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.account-admin-grid .panel{background:#fff;border:1px solid #cbd5e1;border-radius:11px;overflow:hidden}.account-admin-grid .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;background:linear-gradient(100deg,#102a43,#1c496d);border-bottom:3px solid #c59b27}.account-admin-grid .panel-head h3{margin:0;color:#fff;font-size:12px}.account-admin-grid .panel-body{padding:15px}.account-create-panel .field{margin:0 0 13px}.account-create-panel .field>span{font-size:11px;font-weight:800;color:#17324d}.account-create-panel input{width:100%;min-height:42px;padding:10px 11px;border:1px solid #b8c7d8;border-radius:8px;background:#fff;color:#172b40;box-sizing:border-box}.account-password-row{display:flex;gap:6px}.account-password-row input{min-width:0;flex:1}.account-password-row button{white-space:nowrap;font-size:10px}.account-create-panel form>.btn{width:100%;min-height:43px}.account-count{font-size:10px;color:#f8e7ad;font-weight:900;white-space:nowrap}.account-table-wrap{overflow-x:auto}.account-table{width:100%;border-collapse:collapse;min-width:650px;color:#20364d;font-size:11px}.account-table th{padding:10px 8px;background:#eef3f8;text-align:left;color:#29445f}.account-table td{padding:10px 8px;border-top:1px solid #e2e8f0;vertical-align:top}.account-name{font-weight:900;color:#173b5e}.account-sub{display:block;margin-top:3px;color:#64748b;font-size:10px}.account-status{display:inline-block;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:900;white-space:nowrap}.account-status.active{background:#dcfce7;color:#166534}.account-status.blocked{background:#fee2e2;color:#991b1b}.account-status.scheduled{background:#fef3c7;color:#92400e}.account-action-stack{display:flex;flex-direction:column;gap:5px;min-width:112px}.account-action-stack button{font-size:10px;padding:6px 8px;white-space:nowrap}.account-lock-form{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:190px}.account-lock-form label{display:flex;flex-direction:column;gap:3px;font-size:9px;font-weight:800;color:#52677d}.account-lock-form input[type=time]{width:100%;min-width:0;padding:5px;border:1px solid #cbd5e1;border-radius:6px;color:#17324d;background:#fff}.account-lock-form .schedule-toggle{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:5px}.account-lock-form button{grid-column:1/-1;font-size:9px;padding:6px}.account-mobile-list{display:none}.account-mobile-card{padding:12px;margin:0 0 10px;border:1px solid #dbe4ed;border-radius:9px;background:#f9fbfd;color:#20364d}.account-mobile-card .account-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.account-mobile-card .account-lock-form{margin-top:10px;grid-template-columns:1fr 1fr}.account-mobile-card .account-action-stack{flex-direction:row;flex-wrap:wrap;margin-top:9px}.account-mobile-card .account-action-stack button{flex:1}.account-schedule-caption{display:block;margin-top:4px;color:#64748b;font-size:9px;line-height:1.4}
+@media(max-width:900px){.account-admin-grid{grid-template-columns:1fr}.account-admin-grid .panel-body{padding:12px}.account-table-wrap{display:none}.account-mobile-list{display:block}.account-admin-note{font-size:11px}.account-admin-grid .panel-head{padding:12px}.account-create-panel .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
@@ -1164,12 +1170,13 @@ tbody tr:hover { background: #f8fafc; }
         <small>Sistem Pemantauan Aksi Unjuk Rasa</small>
       </div>
     </div>
-    <div class="nav-label">Navigasi Utama</div>
+    <div class="nav-label">MENU</div>
     <nav>
       <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
       <button class="nav-btn" data-page="laporan"><span class="nav-icon">＋</span>Input Laporan</button>
       <button class="nav-btn" data-page="update"><span class="nav-icon">🔄</span>Update Laporan</button>
       <button class="nav-btn" data-page="logbook"><span class="nav-icon">📥</span>Laporan Masuk</button>
+      <button class="nav-btn anev-only-nav" data-page="kelola-akun" style="display:none"><span class="nav-icon">👥</span>Pengelolaan Akun</button>
     </nav>
     <div class="side-bottom">
       <div class="side-account">
@@ -1194,6 +1201,9 @@ tbody tr:hover { background: #f8fafc; }
     </button>
     <button class="mob-nav-btn" data-page="logbook">
       <span class="mob-icon">📥</span>Laporan Masuk
+    </button>
+    <button class="mob-nav-btn anev-only-nav" data-page="kelola-akun" style="display:none">
+      <span class="mob-icon">👥</span>Kelola Akun
     </button>
   </nav>
 
@@ -1514,6 +1524,34 @@ tbody tr:hover { background: #f8fafc; }
               </thead>
               <tbody id="logRows"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- KELOLA AKUN PETUGAS: KHUSUS TIM ANEV -->
+      <section class="page" id="page-kelola-akun" style="display:none">
+        <div class="page-head">
+          <div><h2>Pengelolaan Akun</h2><p>Tambah akun petugas serta atur pembatasan akses secara langsung atau berdasarkan jadwal waktu.</p></div>
+        </div>
+        <div class="account-admin-grid">
+          <div class="panel account-create-panel">
+            <div class="panel-head"><h3>＋ BUAT AKUN PETUGAS BARU</h3></div>
+            <div class="panel-body">
+              <form id="createAgentAccountForm">
+                <label class="field"><span>Nama / Label Petugas *</span><input id="newAgentLabel" placeholder="Contoh: Petugas Lapangan 21" required maxlength="40"></label>
+                <label class="field"><span>Username *</span><input id="newAgentUsername" placeholder="Contoh: petugas21" required minlength="4" maxlength="30" pattern="[A-Za-z0-9._-]+" autocomplete="off"></label>
+                <label class="field"><span>Password *</span><div class="account-password-row"><input id="newAgentPassword" type="text" placeholder="Buat password awal" required minlength="8" maxlength="64" autocomplete="new-password"><button type="button" class="btn btn-light" id="generateAgentPassword">Buat Otomatis</button></div></label>
+                <button class="btn btn-primary" type="submit">SIMPAN AKUN PETUGAS</button>
+              </form>
+            </div>
+          </div>
+          <div class="panel account-list-panel">
+            <div class="panel-head"><h3>👥 DAFTAR AKUN PETUGAS</h3><span id="agentAccountCount" class="account-count">0 AKUN</span></div>
+            <div class="panel-body">
+              <div class="account-table-wrap"><table class="account-table"><thead><tr><th>Akun</th><th>Status Akses</th><th>Pengaturan Blokir</th><th>Aksi</th></tr></thead><tbody id="agentAccountRows"></tbody></table></div>
+              <div id="agentAccountCards" class="account-mobile-list"></div>
+              <div id="agentAccountEmpty" class="empty-update-state" style="display:none">Belum ada akun petugas tambahan.</div>
+            </div>
           </div>
         </div>
       </section>
@@ -3093,7 +3131,7 @@ function isManagementAccount() {
    Pimpinan tetap memiliki Dashboard; petugas tetap menggunakan menu input dan update lapangan. */
 const ROLE_PAGES = {
   pimpinan: ["dashboard", "logbook"],
-  anev: ["dashboard", "laporan", "update", "logbook"],
+  anev: ["dashboard", "laporan", "update", "logbook", "kelola-akun"],
   petugas: ["laporan", "update", "logbook"]
 };
 function canAccessPage(page) {
@@ -3111,6 +3149,8 @@ function configureRoleNavigation(account) {
     button.style.display = canAccessPage(button.dataset.page) ? "" : "none";
   });
 
+  // Navigasi manajemen akun hanya ditampilkan pada akun Tim ANEV.
+  document.querySelectorAll(".anev-only-nav").forEach(button => { button.style.display = account.role === "anev" ? "" : "none"; });
   // Sembunyikan halaman yang tidak termasuk hak akses.
   document.querySelectorAll(".page").forEach(section => {
     const page = section.id.replace("page-", "");
@@ -3139,7 +3179,8 @@ function go(page) {
     if ($("updTime") && !$("updTime").value) $("updTime").value = nowHHMM();
     if (typeof renderDeepeningPanel === "function") renderDeepeningPanel();
   }
-  $("crumbPage").textContent = page === "agent-home" ? "MENU PETUGAS" : page === "logbook" ? "LAPORAN MASUK" : page === "update" ? "UPDATE LAPORAN" : page === "laporan" ? "INPUT LAPORAN" : "DASHBOARD";
+  if (page === "kelola-akun" && activeAccount && activeAccount.role === "anev") { initAccountManagement(); refreshAgentAccountList(); }
+  $("crumbPage").textContent = page === "agent-home" ? "MENU PETUGAS" : page === "logbook" ? "LAPORAN MASUK" : page === "update" ? "UPDATE LAPORAN" : page === "laporan" ? "INPUT LAPORAN" : page === "kelola-akun" ? "PENGELOLAAN AKUN" : "DASHBOARD";
   if (page === "dashboard" && isManagementAccount()) {
     setTimeout(() => { initMap(); resizeAurMapAfterShow(); }, 120);
   }
@@ -3160,7 +3201,7 @@ $("category").addEventListener("change", function(e) {
 });
 
 /* Navigation & Login */
-const LOGIN_ACCOUNTS = {
+let LOGIN_ACCOUNTS = {
   "pimpinan": { password: "uG3#L8!zC5@vN2$xF7%rQ9", label: "Pimpinan", unit: "Pimpinan" },
   "anev": { password: "V8#mQ2!zR7@kL5$xT9&pN4", label: "ANEV", unit: "Analisis & Evaluasi" },
   "petugas1": { password: "H4@vN9!sK2#xP7$wD6&mR8", label: "Petugas 1", unit: "Petugas Lapangan" },
@@ -3185,13 +3226,133 @@ const LOGIN_ACCOUNTS = {
   "petugas20": { password: "kD9PEISzeK!R2PFL8g", label: "Petugas 20", unit: "Petugas Lapangan" }
 };
 
+/* ================================================================
+   MANAJEMEN AKUN PETUGAS — akses pengelolaan khusus akun ANEV.
+   Pada versi HTML statis, data akun tersimpan pada localStorage browser.
+   ================================================================ */
+const AGENT_ACCOUNTS_STORAGE_KEY = "sipantau_agent_accounts_v1";
+const AGENT_ACCESS_STORAGE_KEY = "sipantau_agent_access_v1";
+function readAgentAccounts() {
+  try { const x = JSON.parse(localStorage.getItem(AGENT_ACCOUNTS_STORAGE_KEY) || "[]"); return Array.isArray(x) ? x : []; }
+  catch (_) { return []; }
+}
+function writeAgentAccounts(items) {
+  try { localStorage.setItem(AGENT_ACCOUNTS_STORAGE_KEY, JSON.stringify(items)); return true; }
+  catch (_) { showToast("Akun gagal disimpan. Penyimpanan browser tidak tersedia."); return false; }
+}
+function readAgentAccess() {
+  try { const x = JSON.parse(localStorage.getItem(AGENT_ACCESS_STORAGE_KEY) || "{}"); return x && typeof x === "object" ? x : {}; }
+  catch (_) { return {}; }
+}
+function writeAgentAccess(x) {
+  try { localStorage.setItem(AGENT_ACCESS_STORAGE_KEY, JSON.stringify(x)); return true; }
+  catch (_) { showToast("Pengaturan akses gagal disimpan."); return false; }
+}
+function getAllLoginAccounts() {
+  const all = { ...LOGIN_ACCOUNTS };
+  Object.keys(all).forEach(u => { if (u !== "pimpinan" && u !== "anev") all[u].role = "petugas"; });
+  readAgentAccounts().forEach(a => { all[a.username] = { password:a.password, label:a.label, unit:"Petugas Lapangan", role:"petugas", custom:true }; });
+  return all;
+}
+function isTimeInSchedule(now, start, end) {
+  if (!start || !end || start === end) return false;
+  const toMin = t => { const p=t.split(":").map(Number); return p[0]*60+p[1]; };
+  const n=now.getHours()*60+now.getMinutes(), s=toMin(start), e=toMin(end);
+  return s < e ? n >= s && n < e : n >= s || n < e;
+}
+function accountBlockReason(username, now = new Date()) {
+  const settings = readAgentAccess()[username] || {};
+  if (settings.blocked) return "Akun diblokir oleh Tim ANEV.";
+  if (settings.scheduleEnabled && isTimeInSchedule(now, settings.startTime, settings.endTime))
+    return `Akses dijadwalkan diblokir pukul ${settings.startTime}–${settings.endTime}.`;
+  return "";
+}
+function refreshAgentAccountList() {
+  const rows = $("agentAccountRows"), cards = $("agentAccountCards");
+  if (!rows || !cards) return;
+  const custom = readAgentAccounts(), access = readAgentAccess();
+  const baseAgents = Object.keys(LOGIN_ACCOUNTS).filter(u => LOGIN_ACCOUNTS[u].role === "petugas" || /^petugas\d+$/i.test(u));
+  const all = [...new Set([...baseAgents, ...custom.map(a=>a.username)])].map(u => {
+    const a = getAllLoginAccounts()[u]; return a ? {username:u,...a,settings:access[u]||{}} : null;
+  }).filter(Boolean).sort((a,b)=>a.username.localeCompare(b.username,undefined,{numeric:true}));
+  $("agentAccountCount").textContent = `${all.length} AKUN`;
+  $("agentAccountEmpty").style.display = all.length ? "none" : "block";
+  const statusFor = a => {
+    if (a.settings.blocked) return '<span class="account-status blocked">DIBLOKIR</span>';
+    if (a.settings.scheduleEnabled) return `<span class="account-status scheduled">TERJADWAL</span><small class="account-sub">${escapeAccountText(a.settings.startTime||"--:--")}–${escapeAccountText(a.settings.endTime||"--:--")}</small>`;
+    return '<span class="account-status active">AKTIF</span>';
+  };
+  const formFor = a => `<form class="account-lock-form" data-account="${escapeAccountText(a.username)}"><label class="schedule-toggle"><input type="checkbox" name="scheduleEnabled" ${a.settings.scheduleEnabled?"checked":""}> Blokir terjadwal setiap hari</label><label>Mulai blokir<input type="time" name="startTime" value="${escapeAccountText(a.settings.startTime||"08:00")}"></label><label>Akhir blokir<input type="time" name="endTime" value="${escapeAccountText(a.settings.endTime||"20:00")}"></label><button class="btn btn-light" type="submit">Simpan Jadwal</button></form>`;
+  const actionsFor = a => `<div class="account-action-stack"><button type="button" class="btn ${a.settings.blocked?"btn-primary":"btn-light"}" data-account-action="toggle-block" data-username="${escapeAccountText(a.username)}">${a.settings.blocked?"Buka Blokir":"Blokir Sekarang"}</button>${a.custom?`<button type="button" class="btn btn-light" data-account-action="delete" data-username="${escapeAccountText(a.username)}">Hapus Akun</button>`:""}</div>`;
+  rows.innerHTML = all.map(a=>`<tr><td><span class="account-name">${escapeAccountText(a.label)}</span><span class="account-sub">@${escapeAccountText(a.username)}</span></td><td>${statusFor(a)}</td><td>${formFor(a)}</td><td>${actionsFor(a)}</td></tr>`).join("");
+  cards.innerHTML = all.map(a=>`<div class="account-mobile-card"><div class="account-card-top"><div><span class="account-name">${escapeAccountText(a.label)}</span><span class="account-sub">@${escapeAccountText(a.username)}</span></div>${statusFor(a)}</div>${formFor(a)}${actionsFor(a)}</div>`).join("");
+}
+function escapeAccountText(v) {
+  return String(v??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function initAccountManagement() {
+  const page = $("page-kelola-akun");
+  if (!page || page.dataset.initialized) return;
+  page.dataset.initialized = "1";
+  $("generateAgentPassword").addEventListener("click",()=>{
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+    let out=""; for(let i=0;i<14;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+    $("newAgentPassword").value=out;
+  });
+  $("createAgentAccountForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    if (!activeAccount || activeAccount.role!=="anev") return;
+    const label=$("newAgentLabel").value.trim(), username=$("newAgentUsername").value.trim().toLowerCase(), password=$("newAgentPassword").value;
+    if (!/^[a-z0-9._-]{4,30}$/.test(username)) { showToast("Username 4–30 karakter: huruf, angka, titik, garis bawah, atau strip."); return; }
+    if (password.length<8) { showToast("Password minimal 8 karakter."); return; }
+    if (getAllLoginAccounts()[username]) { showToast("Username sudah digunakan. Pilih username lain."); return; }
+    const items=readAgentAccounts(); items.push({username,password,label:label||username,createdAt:Date.now()});
+    if (!writeAgentAccounts(items)) return;
+    $("createAgentAccountForm").reset(); refreshAgentAccountList(); showToast(`Akun ${username} berhasil dibuat.`);
+  });
+  page.addEventListener("submit",e=>{
+    const form=e.target.closest(".account-lock-form"); if(!form) return;
+    e.preventDefault(); if(!activeAccount || activeAccount.role!=="anev") return;
+    const username=form.dataset.account, data=new FormData(form), access=readAgentAccess();
+    const startTime=String(data.get("startTime")||"08:00"), endTime=String(data.get("endTime")||"20:00");
+    if(data.get("scheduleEnabled") && startTime===endTime){showToast("Jam mulai dan akhir blokir tidak boleh sama.");return;}
+    access[username]={...(access[username]||{}),scheduleEnabled:data.get("scheduleEnabled")==="on",startTime,endTime};
+    if(writeAgentAccess(access)){refreshAgentAccountList();showToast("Jadwal pembatasan akses berhasil disimpan.");}
+  });
+  page.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-account-action]"); if(!btn) return;
+    if(!activeAccount || activeAccount.role!=="anev") return;
+    const username=btn.dataset.username, action=btn.dataset.accountAction, access=readAgentAccess();
+    if(action==="toggle-block"){
+      access[username]={...(access[username]||{}),blocked:!(access[username]||{}).blocked};
+      if(writeAgentAccess(access)){refreshAgentAccountList();showToast(access[username].blocked?`Akun ${username} diblokir.`:`Blokir akun ${username} dibuka.`);}
+    } else if(action==="delete"){
+      if(!confirm(`Hapus akun tambahan ${username}? Akun tidak dapat digunakan lagi pada browser ini.`)) return;
+      writeAgentAccounts(readAgentAccounts().filter(a=>a.username!==username));
+      delete access[username]; writeAgentAccess(access); refreshAgentAccountList(); showToast(`Akun ${username} dihapus.`);
+    }
+  });
+  refreshAgentAccountList();
+}
+function enforceActiveAccountAccess() {
+  if (!activeAccount || activeAccount.role!=="petugas") return;
+  const reason=accountBlockReason(activeAccount.username);
+  if (!reason) return;
+  activeAccount=null;
+  $("app").style.display="none"; $("loginScreen").style.display="grid";
+  document.body.classList.remove("role-pimpinan","role-anev","role-petugas");
+  $("username").value=""; $("password").value=""; $("loginError").textContent=reason; $("loginError").style.display="block";
+}
+setInterval(enforceActiveAccountAccess, 15000);
+
 $("loginForm").addEventListener("submit", e => {
   e.preventDefault();
   const username = $("username").value.trim().toLowerCase();
   const password = $("password").value;
-  const account = LOGIN_ACCOUNTS[username];
+  const account = getAllLoginAccounts()[username];
+  const blockedReason = account && account.role === "petugas" ? accountBlockReason(username) : "";
 
-  if (account && account.password === password) {
+  if (account && account.password === password && !blockedReason) {
     $("loginError").style.display = "none";
     $("sideAccountInfo").innerHTML = `${account.label}<br><span>${account.unit}</span>`;
     document.querySelector(".avatar").textContent = account.label.charAt(0).toUpperCase();
@@ -3199,6 +3360,7 @@ $("loginForm").addEventListener("submit", e => {
     $("app").style.display = "block";
     configureRoleNavigation({
       ...account,
+      username,
       role: username === "pimpinan" ? "pimpinan" : username === "anev" ? "anev" : "petugas"
     });
     render();
@@ -3206,6 +3368,7 @@ $("loginForm").addEventListener("submit", e => {
       setTimeout(() => { initMap(); resizeAurMapAfterShow(); }, 250);
     }
   } else {
+    $("loginError").textContent = account && account.password === password && blockedReason ? blockedReason : "Username atau Password salah!";
     $("loginError").style.display = "block";
   }
 });
