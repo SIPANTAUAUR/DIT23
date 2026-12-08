@@ -1331,9 +1331,17 @@ tbody tr:hover { background: #f8fafc; }
                 📝 Detail Kejadian
               </div>
               <div class="form-grid">
-                <!-- Hari/tanggal & jam mulai diambil otomatis dari waktu perangkat saat laporan dikirim -->
-                <input id="reportDate" type="hidden">
-                <input id="startTime" type="hidden">
+                <label class="field">
+                  <span>Hari / Tanggal Kejadian *</span>
+                  <input id="reportDate" type="date" required>
+                </label>
+                <label class="field">
+                  <span>Jam Kejadian *</span>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <input id="startTime" type="time" required style="flex:1;">
+                    <button type="button" class="btn btn-light" id="reportNowBtn" style="padding:6px 8px; font-size:10px; white-space:nowrap;">Sekarang</button>
+                  </div>
+                </label>
 
                 <label class="field full-field" style="position: relative; margin-top: 0;">
                   <span>1. Lokasi Terjadinya AUR *</span>
@@ -3179,6 +3187,13 @@ function go(page) {
     b.classList.toggle("active", b.dataset.page === page);
   });
 
+  if (page === "laporan") {
+    const now = new Date();
+    const p2 = n => String(n).padStart(2, "0");
+    const today = `${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())}`;
+    if ($("reportDate") && !$("reportDate").value) $("reportDate").value = today;
+    if ($("startTime") && !$("startTime").value) $("startTime").value = nowHHMM();
+  }
   if (page === "update") {
     if ($("updTime") && !$("updTime").value) $("updTime").value = nowHHMM();
     if (typeof renderDeepeningPanel === "function") renderDeepeningPanel();
@@ -3189,6 +3204,10 @@ function go(page) {
     setTimeout(() => { initMap(); resizeAurMapAfterShow(); }, 120);
   }
 }
+
+$("reportNowBtn").addEventListener("click", () => {
+  $("startTime").value = nowHHMM();
+});
 
 $("category").addEventListener("change", function(e) {
   const selectedCat = e.target.value;
@@ -3470,10 +3489,12 @@ function hideLocSuggestions() { const b = $("locSuggestions"); if (b) { b.style.
 /* Submit Laporan Baru Secara Realtime */
 $("reportForm").addEventListener("submit", e => {
   e.preventDefault();
-  const nowSubmit = new Date();
-  const p2 = n => String(n).padStart(2, "0");
-  const selectedDate = `${nowSubmit.getFullYear()}-${p2(nowSubmit.getMonth() + 1)}-${p2(nowSubmit.getDate())}`;
-  const startT = `${p2(nowSubmit.getHours())}:${p2(nowSubmit.getMinutes())}`;
+  const selectedDate = $("reportDate").value;
+  const startT = $("startTime").value;
+  if (!selectedDate || !startT) {
+    showToast("Tanggal dan jam kejadian wajib diisi.");
+    return;
+  }
   // Laporan awal selalu membuka rangkaian pemantauan; jam akhir dicatat pada update terakhir.
   const isOngoing = true;
   const endT = "Belum Selesai";
@@ -3548,6 +3569,10 @@ $("reportForm").addEventListener("submit", e => {
     }
     
     $("reportForm").reset();
+    const resetNow = new Date();
+    const resetP2 = n => String(n).padStart(2, "0");
+    $("reportDate").value = `${resetNow.getFullYear()}-${resetP2(resetNow.getMonth()+1)}-${resetP2(resetNow.getDate())}`;
+    $("startTime").value = nowHHMM();
     selectedAurCoords = null; hideLocSuggestions();
     if ($("categoryHint")) $("categoryHint").style.display = "none";
     
